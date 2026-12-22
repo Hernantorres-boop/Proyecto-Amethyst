@@ -1,0 +1,78 @@
+<!DOCTYPE html> 
+<html lang="es"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>{{ titulo }} | Amathyst hardware</title> 
+    <!-- Tailwind CSS CDN --> 
+    <script src="https://cdn.tailwindcss.com"></script> 
+    <!-- Iconos FontAwesome --> 
+    <link rel="stylesheet" 
+href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css](https://cdnjs.cloudflare.c
+om/ajax/libs/font-awesome/6.4.0/css/all.min.css)"> 
+</head> 
+<body class="bg-gray-100 font-sans text-slate-800 min-h-screen flex flex-col"> 
+ 
+    <!-- Navbar Unificado --> 
+    <nav class="bg-purple-950 p-4">
+            <div class="container mx-auto flex justify-between items-center">
+                <h1 class="text-white text-2xl font-bold">Amathiyst hardware </h1>
+                <div class="flex space-x-4">
+                    <a href="/" class="text-white mr-4">Inicio</a>
+                    <a href="/servicios" class="text-white">Servicios</a>
+                    <a href="/contacto" class="text-white">Contacto</a>
+                    <a href="/reservas" class="text-white">Reservas</a>
+                </div>
+            </div>
+        </nav>   
+                {% if 'user_id' in session %} 
+                    <a href="/dashboard" class="bg-indigo-50 text-indigo-600 px-4 py-2 rounded-xl 
+hover:bg-indigo-100 transition-all"> 
+                        <i class="fa-solid fa-gauge mr-1"></i> Mi Panel 
+                    </a> 
+                {% else %}
+                  
+                    <a href="/login" class="bg-violet-600 text-white flex gap-6 justify-center items-center px-4 py-2 rounded-xl hover:bg-violet-700 
+            transition-all">
+                        <span class="relative flex items-center">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-4 w-4 bg-green-500"></span>
+                        </span>
+                        Iniciar Sesión 
+                    </a>   
+                {% endif %} 
+            </div> 
+        </div> 
+    </nav> 
+ 
+    <!-- Contenido Principal --> 
+    <main class="flex-grow"> 
+        <!-- Mostrar Mensajes Flash de Flask de forma Global --> 
+        <div class="max-w-4xl mx-auto px-6 mt-6"> 
+            {% with messages = get_flashed_messages(with_categories=true) %} 
+              {% if messages %} 
+                <div class="space-y-2"> 
+                  {% for category, message in messages %} 
+                    <div class="p-4 rounded-xl text-sm font-bold text-center border 
+                      {% if category == 'success' %} bg-emerald-50 text-emerald-700 border-emerald-200 
+                      {% elif category == 'warning' %} bg-amber-50 text-amber-700 border-amber-200 
+                      {% else %} bg-rose-50 text-rose-700 border-rose-200 {% endif %}"> 
+                      {{ message }} 
+                    </div> 
+                  {% endfor %} 
+                </div> 
+              {% endif %} 
+            {% endwith %} 
+        </div> 
+ 
+        {% block content %} 
+        {% endblock %} 
+    </main> 
+ 
+    <!-- Pie de Página --> 
+    <footer class="bg-purple-950 text-slate-50 text-center py-6 border-t border-slate-900 mt-12"> 
+        <p class="text">© 2026 - Amathyst hardware | tecnicos de computadoras y servicios </p> 
+    </footer> 
+ 
+</body> 
+</html> 
